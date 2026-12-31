@@ -1,69 +1,69 @@
-# Lobera · tema inmobiliario para WordPress
+# Lobera · Real estate theme for WordPress
 
-Tema clásico de WordPress, hecho a medida y sin plugins, para una inmobiliaria de demostración.
-Replica el diseño [Real Estate Landing Page – Nestora](https://dribbble.com/shots/26722099-Real-Estate-Landing-Page-Nestora)
-de **Nure Alam** y añade vistas de detalle, contenido editable, formularios, seguridad y SEO.
+A custom classic WordPress theme, with no plugins, for a demo real estate agency.
+It recreates the [Real Estate Landing Page – Nestora](https://dribbble.com/shots/26722099-Real-Estate-Landing-Page-Nestora)
+design by **Nure Alam** and adds detail views, editable content, forms, security and SEO.
 
-**Demo en línea:** https://lobera-demo.infy.click
+**Live demo:** https://lobera-demo.infy.click
 
-![Portada de Lobera](docs/screenshots/home.jpg)
+![Lobera home page](docs/screenshots/home.jpg)
 
-## Características
+## Features
 
-- **Portada completa:** hero, nosotros, propiedades, servicios, testimonios, preguntas y llamada final.
-- **Menú fijo de vidrio:** se adapta a fondos claros y oscuros, con un resaltado que se desliza entre opciones.
-- **Carrusel de testimonios** automático, con pausa al pasar el cursor.
-- **Responsive** para escritorio, tablet y móvil.
-- **Todo editable** desde el panel: textos, fotos, botones, menús y redes sociales.
-- **Vistas de detalle** de propiedades y servicios con formulario de consulta.
-- **Páginas legales** de Términos y Privacidad.
-- **Sin plugins:** tipos de contenido, formularios, seguridad y SEO van en el tema.
+- **Full landing page:** hero, about, properties, services, testimonials, FAQ and closing call to action.
+- **Sticky glass navigation:** adapts to light and dark backgrounds, with a highlight that slides between items.
+- **Testimonial carousel** that plays automatically and pauses on hover.
+- **Responsive** on desktop, tablet and mobile.
+- **Editable from the dashboard:** text, photos, buttons, menus and social links.
+- **Detail views** for properties and services, with an inquiry form.
+- **Terms of Service and Privacy Policy** pages.
+- **No plugins:** content types, forms, security and SEO live in the theme.
 
-## Capturas
+## Screenshots
 
-### Escritorio
+### Desktop
 
-| Menú sobre fondo claro | Testimonios |
+| Navigation on a light background | Testimonials |
 |---|---|
-| ![Menú fijo sobre fondo claro](docs/screenshots/nav-light.jpg) | ![Carrusel de testimonios](docs/screenshots/testimonials.jpg) |
+| ![Sticky navigation on a light background](docs/screenshots/nav-light.jpg) | ![Testimonial carousel](docs/screenshots/testimonials.jpg) |
 
-| Detalle de propiedad | Servicios |
+| Property detail | Services |
 |---|---|
-| ![Detalle de una propiedad](docs/screenshots/property.jpg) | ![Listado de servicios](docs/screenshots/services.jpg) |
+| ![Property detail page](docs/screenshots/property.jpg) | ![Services list](docs/screenshots/services.jpg) |
 
-| Política de privacidad | Personalizador |
+| Privacy Policy | Customizer |
 |---|---|
-| ![Página de privacidad](docs/screenshots/privacy.jpg) | ![Panel Lobera en el personalizador](docs/screenshots/customizer.jpg) |
+| ![Privacy Policy page](docs/screenshots/privacy.jpg) | ![Lobera panel in the Customizer](docs/screenshots/customizer.jpg) |
 
-### Móvil
+### Mobile
 
-| Portada | Menú | Propiedad |
+| Home | Menu | Property |
 |---|---|---|
-| ![Portada en móvil](docs/screenshots/mobile-home.jpg) | ![Menú en móvil](docs/screenshots/mobile-menu.jpg) | ![Propiedad en móvil](docs/screenshots/mobile-property.jpg) |
+| ![Home on mobile](docs/screenshots/mobile-home.jpg) | ![Menu on mobile](docs/screenshots/mobile-menu.jpg) | ![Property on mobile](docs/screenshots/mobile-property.jpg) |
 
 <details>
-<summary>Portada completa</summary>
+<summary>Full home page</summary>
 
-![Portada completa](docs/screenshots/home-full.jpg)
+![Full home page](docs/screenshots/home-full.jpg)
 
 </details>
 
-## Instalación
+## Installation
 
-Requiere WordPress reciente y PHP 8.0 o superior.
+Requires a recent WordPress and PHP 8.0 or later.
 
-1. Genera el paquete:
+1. Build the package:
    ```bash
    python3 -c "import shutil; shutil.make_archive('dist/lobera', 'zip', 'theme', 'lobera')"
    ```
-2. En el panel: Apariencia → Temas → Añadir → Subir tema, y elige `dist/lobera.zip`.
-3. Activa **Lobera**. El contenido de ejemplo, los menús y las páginas legales se crean solos.
+2. In the dashboard, go to Appearance → Themes → Add → Upload Theme and choose `dist/lobera.zip`.
+3. Activate **Lobera**. Sample content, menus and legal pages are created automatically.
 
-Para actualizar, sube el nuevo zip y elige *Reemplazar el instalado con el subido*.
+To update, upload the new zip and choose *Replace installed with uploaded*.
 
-## Entorno local
+## Local development
 
-Con Docker. Crea un archivo `.env` (no se versiona):
+Runs on Docker. Create a `.env` file (not versioned):
 
 ```dotenv
 DB_PASSWORD=
@@ -71,13 +71,13 @@ WP_ADMIN_USER=
 WP_ADMIN_PASSWORD=
 ```
 
-Levanta los servicios:
+Start the services:
 
 ```bash
 docker compose up -d
 ```
 
-En una base nueva, instala WordPress y activa el tema:
+On a fresh database, install WordPress and activate the theme:
 
 ```bash
 set -a && . ./.env && set +a && docker compose run --rm cli wp core install --url=http://localhost:8088 --title=Lobera --admin_user="$WP_ADMIN_USER" --admin_password="$WP_ADMIN_PASSWORD" --admin_email=admin@example.test --skip-email
@@ -91,62 +91,64 @@ docker compose run --rm cli wp rewrite structure '/%postname%/'
 docker compose run --rm cli wp theme activate lobera
 ```
 
-Sitio en http://localhost:8088 y panel en http://localhost:8088/wp-admin.
-La carpeta `theme/lobera` está montada en el contenedor, así que los cambios se ven al recargar.
+The site is at http://localhost:8088 and the dashboard at http://localhost:8088/wp-admin.
+`theme/lobera` is mounted into the container, so changes show up on reload.
 
-## Editar contenido
+## Editing content
 
-| Qué | Dónde |
+The theme's own dashboard labels are in Spanish; they are shown in parentheses.
+
+| What | Where |
 |---|---|
-| Propiedades, servicios, testimonios y preguntas | Sus menús en el panel |
-| Textos, fotos, botones, presupuestos y redes | Apariencia → Personalizar → Lobera |
-| Menú superior y enlaces del pie | Apariencia → Menús |
-| Logo, nombre e icono del sitio | Personalizar → Identidad del sitio |
-| Términos y privacidad | Páginas |
-| Suscripciones y consultas | Menú Suscriptores |
+| Properties, services, testimonials and FAQ | Their own menus (Propiedades, Servicios, Testimonios, Preguntas) |
+| Text, photos, buttons, budgets and social links | Appearance → Customize → Lobera |
+| Top menu and footer links | Appearance → Menus |
+| Logo, site name and site icon | Customize → Site Identity |
+| Terms and privacy | Pages |
+| Subscriptions and inquiries | Subscribers menu (Suscriptores) |
 
-Una red social sin enlace no se muestra.
+A social network with no link is hidden.
 
-## Estructura
+## Structure
 
 ```text
 theme/lobera/
-├── front-page.php      Portada
-├── single.php          Detalle de propiedad y servicio
-├── index.php           Listados, páginas y 404
+├── front-page.php      Home page
+├── single.php          Property and service detail
+├── index.php           Lists, pages and 404
 ├── header.php, footer.php
-├── parts/              Fragmentos reutilizables
+├── parts/              Reusable partials
 ├── inc/
-│   ├── content.php     Tipos de contenido y personalizador
-│   ├── leads.php       Formularios
-│   ├── seed.php        Contenido inicial y actualizaciones
-│   ├── legal.php       Términos y privacidad
-│   ├── security.php    Endurecimiento de WordPress
-│   ├── seo.php         Metadatos y datos estructurados
-│   └── brand.php       Iconos y login
-└── assets/             CSS, JavaScript e imágenes
-tools/                  Recorte de imágenes, marca y capturas
+│   ├── content.php     Content types and Customizer
+│   ├── leads.php       Forms
+│   ├── seed.php        Starter content and upgrades
+│   ├── legal.php       Terms and privacy
+│   ├── security.php    WordPress hardening
+│   ├── seo.php         Meta tags and structured data
+│   └── brand.php       Icons and login screen
+└── assets/             CSS, JavaScript and images
+tools/                  Image cropping, brand and screenshots
 ```
 
-## Seguridad y SEO
+## Security and SEO
 
-- Cabeceras de seguridad, XML-RPC, contraseñas de aplicación y editor de archivos desactivados.
-- Sin enumeración de usuarios y con bloqueo temporal tras varios intentos de acceso fallidos.
-- Formularios con trampa antispam y límite de envíos.
-- Títulos, meta descripciones, Open Graph, Twitter Cards, datos estructurados y `/wp-sitemap.xml`.
+- Security headers; XML-RPC, application passwords and the file editor are disabled.
+- No user enumeration, and a temporary lockout after repeated failed logins.
+- Forms have a spam honeypot and a submission limit.
+- Titles, meta descriptions, Open Graph, Twitter Cards, structured data and `/wp-sitemap.xml`.
 
-Si instalas un plugin de SEO, quita `inc/seo.php` para no duplicar etiquetas.
+If you install an SEO plugin, remove `inc/seo.php` to avoid duplicate tags.
 
-## Herramientas
+## Tools
 
-- `tools/crop.py`: recorta las fotos desde una captura del diseño (`design/full.jpg`, no incluida).
-- `tools/brand.py`: genera el icono del lobo y la imagen para compartir.
-- `tools/screenshots.mjs`: rehace las capturas de este README con Playwright:
+- `tools/crop.py`: crops the photos from a capture of the design (`design/full.jpg`, not included).
+- `tools/brand.py`: generates the wolf icon and the social sharing image.
+- `tools/screenshots.mjs`: retakes the screenshots in this README with Playwright:
   ```bash
   node --env-file=.env tools/screenshots.mjs
   ```
 
-## Créditos y licencia
+## Credits and license
 
-El diseño y las fotografías son de **Nure Alam** y se usan solo como práctica: no los copies ni los
-uses comercialmente. Las propiedades, precios y testimonios son ficticios.
+The design and photographs belong to **Nure Alam** and are used for practice only: do not copy them
+or use them commercially. Properties, prices and testimonials are fictional.
